@@ -30,6 +30,12 @@ const skillGroups = [
         skills: ["GCP", "Azure", "Kubernetes", "Istio"],
     },
     {
+        title: "AI",
+        Icon: Bot,
+        description: "I've integrated AI into my daily workflows, deployed AI agents and generated code from specifications.",
+        skills: ["Claude Code", "Google ADK", "Gemini Enterprise", "MCP servers"],
+    },
+    {
         title: "DevOps",
         Icon: Workflow,
         description: "I've automated infrastructure and deployment pipelines for applications, databases and cloud services.",
@@ -40,12 +46,6 @@ const skillGroups = [
         Icon: KeyRound,
         description: "I've implemented authorisation for APIs and MCP servers, agent identity and secrets management, while supporting teams through Auth0 migrations.",
         skills: ["Auth0", "OAuth2 and OIDC", "OpenFGA", "Vault"],
-    },
-    {
-        title: "AI",
-        Icon: Bot,
-        description: "I've integrated AI into my daily workflows, deployed AI agents and generated code from specifications.",
-        skills: ["Claude Code", "Google ADK", "Gemini Enterprise", "MCP servers"],
     },
     {
         title: "People",

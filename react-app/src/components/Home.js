@@ -24,8 +24,8 @@ const Home = () => {
                         <Row>
                             <Col xl>
                                 <h1><Typewriter onInit={(typewriter) => { typewriter.typeString("Hi, I'm Kye.").start() }} /></h1>
-                                <h3 className="mb-3">A senior software engineer.</h3>
-                                <p className="bottom-margin-1">I'm a full-stack engineer based in Sydney with five years of experience building enterprise platforms on Azure and Google Cloud. Right now I'm building the platform that deploys AI agents across a large organisation. I enjoy identity, security and cloud infrastructure, and I use Claude Code every day.</p>
+                                <h3 className="mb-3">A software engineer.</h3>
+                                <p className="bottom-margin-1">I'm a full-stack engineer based in Sydney with five years of experience building enterprise platforms on Azure and Google Cloud. Right now I'm building the platform that deploys AI agents across our organisation. I enjoy application development, cyber security and cloud infrastructure, and I use Claude Code every day.</p>
                             </Col>
                             <Col xl className="row-center bottom-margin-5 top-margin-3">
                                 <img className="image-fit" src={zoom} alt="" />
