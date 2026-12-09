@@ -22,9 +22,10 @@ function Header() {
                 <Container>
                     <div className="logo">Kye</div>
                     <div id="nav" className="top-nav">
-                        <Link smooth to="#home" className="nav-link">About</Link>
+                        <Link smooth to="#about" className="nav-link">About</Link>
+                        <Link smooth to="#experience" className="nav-link">Experience</Link>
                         <Link smooth to="#projects" className="nav-link">Projects</Link>
-                        <a href="https://www.linkedin.com/in/kye-felton/" className="nav-link">Contact</a>
+                        <Link smooth to="#contact" className="nav-link">Contact</Link>
                     </div>
                 </Container>
             </div>

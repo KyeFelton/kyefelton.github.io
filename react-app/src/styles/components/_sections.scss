@@ -1,0 +1,202 @@
+section[id] {
+    scroll-margin-top: 4.5em;
+}
+
+.section {
+    padding: 4em 0;
+}
+
+.section-heading {
+    font-size: clamp(30px, 6vw, 48px);
+    margin-bottom: 1.25em;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out var(--reveal-delay, 0s), transform 0.6s ease-out var(--reveal-delay, 0s);
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+
+    &.actions-center {
+        justify-content: center;
+    }
+}
+
+.footer-note {
+    margin: 4em 0 0;
+    font-size: 0.85rem;
+    color: _color(fg-mid);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: 1em;
+}
+
+.chip {
+    padding: 0.15em 0.8em;
+    border: 1px solid _color(border-dark);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    color: _color(fg-dark);
+}
+
+.section-dark {
+    padding: 8em 0;
+    background: _color(bg-dark);
+
+    h2,
+    h3,
+    p {
+        color: _color(fg-light);
+    }
+
+    a {
+        color: _color(accent-cyan);
+        text-decoration: underline;
+
+        &:hover {
+            color: _color(fg-light);
+            text-decoration: underline;
+        }
+    }
+
+    .chip {
+        border-color: _color(border-light);
+        background: rgba(255, 255, 255, 0.08);
+        color: _color(fg-light);
+    }
+}
+
+$skill-title-height: 4.5rem;
+$skill-duration: 0.45s;
+
+.skill-grid {
+    display: grid;
+    gap: 1rem;
+    transition: grid-template-columns $skill-duration ease-in-out, grid-template-rows $skill-duration ease-in-out;
+}
+
+.skill-card {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid _color(border-light);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: background 0.2s ease-out, border-color 0.2s ease-out;
+
+    &:hover,
+    &.is-open {
+        border-color: _color(accent-cyan);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .skill-title {
+        height: 100%;
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: 500;
+        transition: height $skill-duration ease-in-out;
+    }
+
+    .skill-toggle {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        padding: 0 1.5rem;
+        text-align: left;
+
+        &:focus-visible {
+            outline: 2px solid _color(accent-cyan);
+            outline-offset: -4px;
+            border-radius: 25px;
+        }
+    }
+
+    .skill-icon {
+        display: flex;
+        flex-shrink: 0;
+        margin-right: 0.75rem;
+        font-size: 1.6rem;
+        transition: color 0.2s ease-out;
+    }
+
+    &:hover .skill-icon,
+    &.is-open .skill-icon {
+        color: _color(accent-cyan);
+    }
+
+    // Fades in after the card has finished growing so the text doesn't reflow mid-animation
+    .skill-details {
+        position: absolute;
+        top: $skill-title-height;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0 1.5rem 1.5rem;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.15s ease-out, visibility 0s linear 0.15s;
+
+        p {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .chips {
+            margin-top: 1rem;
+        }
+
+        .chip {
+            padding: 0.2em 0.9em;
+            font-size: 0.9rem;
+        }
+    }
+
+    &.is-open {
+        .skill-title {
+            height: $skill-title-height;
+        }
+
+        .skill-details {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease-out $skill-duration * 0.6, visibility 0s;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-grid,
+    .skill-card,
+    .skill-card .skill-title,
+    .skill-card .skill-details,
+    .skill-card.is-open .skill-details {
+        transition: none;
+    }
+}

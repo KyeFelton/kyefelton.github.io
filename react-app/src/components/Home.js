@@ -1,11 +1,13 @@
 import React from "react"
-import { Container, Row, Col, Button } from "react-bootstrap"
-import { Switch, Route } from "react-router-dom"
+import { Container, Row, Col } from "react-bootstrap"
 import { motion } from "framer-motion"
 import Typewriter from "typewriter-effect"
 import Header from './Header'
-
-import Projects from "./projects/ProjectList"
+import Skills from "./Skills"
+import Experience from "./Experience/Experience"
+import Projects from "./Projects/ProjectList"
+import Contact from "./Contact"
+import Cat from "./Cat"
 import zoom from "../images/zoom2.svg"
 
 const Home = () => {
@@ -15,9 +17,6 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}>
-            <Switch>
-                <Route exact path="/projects" components={Projects} />
-            </Switch>
             <Header />
             <section id="home">
                 <div className="intro">
@@ -25,13 +24,8 @@ const Home = () => {
                         <Row>
                             <Col xl>
                                 <h1><Typewriter onInit={(typewriter) => { typewriter.typeString("Hi, I'm Kye.").start() }} /></h1>
-                                <h3 className="mb-3">A software engineer.</h3>
-                                <p className="bottom-margin-1">I'm a student based in Sydney with hands-on experience in web development and technical consulting. I enjoy building applications that are both fun and practical. You'll find me spending my days researching frameworks, designing websites, and of course, coding. Some of the tools I've used include ReactJS, Django, Spring and Bootstrap with SASS.</p>
-                                <Row className="">
-                                    <Col className="">
-                                        <Button className="btn-special" href="https://raw.githubusercontent.com/KyeFelton/kyefelton.github.io/main/kye_felton_resume.pdf">View my resume</Button>
-                                    </Col>
-                                </Row>
+                                <h3 className="mb-3">A senior software engineer.</h3>
+                                <p className="bottom-margin-1">I'm a full-stack engineer based in Sydney with five years of experience building enterprise platforms on Azure and Google Cloud. Right now I'm building the platform that deploys AI agents across a large organisation. I enjoy identity, security and cloud infrastructure, and I use Claude Code every day.</p>
                             </Col>
                             <Col xl className="row-center bottom-margin-5 top-margin-3">
                                 <img className="image-fit" src={zoom} alt="" />
@@ -40,7 +34,11 @@ const Home = () => {
                     </Container>
                 </div>
             </section>
+            <Skills />
+            <Experience />
             <Projects />
+            <Contact />
+            <Cat />
         </motion.div>
     )
 }

@@ -1,0 +1,165 @@
+// Cat design adapted from https://codepen.io/johanmouchet/pen/OXxvqM
+$cat-fur: #161616;
+$cat-fur-light: #2b2b2b;
+$cat-eye: #BBF368;
+$cat-eye-edge: #9CDD3C;
+
+.cat-peek {
+    --cat-size: clamp(130px, 24vw, 200px);
+
+    // Leaves room for the ears above the head and the side tilt of the ears.
+    box-sizing: border-box;
+    width: calc(var(--cat-size) * 1.4);
+    height: calc(var(--cat-size) * 1.1);
+    margin: 0 auto;
+    padding-top: calc(var(--cat-size) * 0.36);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cat {
+    position: relative;
+    height: var(--cat-size);
+    width: calc(var(--cat-size) * 1.13);
+    margin: 0 auto;
+}
+
+.cat-ear {
+    position: absolute;
+    top: -30%;
+    height: 60%;
+    width: 25%;
+    background: $cat-fur;
+
+    // Inner ear
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 22%;
+        height: 62%;
+        width: 56%;
+        background: $cat-fur-light;
+        border-radius: inherit;
+    }
+}
+
+// Inset so the rotated base stays inside the curve of the head
+.cat-ear--left {
+    left: -2%;
+    border-radius: 70% 30% 0 0 / 100% 100% 0 0;
+    transform: rotate(-15deg);
+}
+
+.cat-ear--right {
+    right: -2%;
+    border-radius: 30% 70% 0 0 / 100% 100% 0 0;
+    transform: rotate(15deg);
+}
+
+.cat-face {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background: $cat-fur;
+    border-radius: 50%;
+}
+
+.cat-eye {
+    position: absolute;
+    top: 32%;
+    height: 27%;
+    width: 30%;
+
+    // Outer tip of the eye
+    &::before {
+        content: '';
+        position: absolute;
+        top: 55%;
+        height: 12%;
+        width: 16%;
+        background: $cat-eye-edge;
+        border-radius: 50%;
+    }
+}
+
+.cat-eye--left {
+    left: 9%;
+
+    &::before {
+        right: -6%;
+    }
+}
+
+.cat-eye--right {
+    right: 9%;
+
+    &::before {
+        left: -6%;
+    }
+}
+
+.cat-eye-surface {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, $cat-eye 55%, $cat-eye-edge 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 10px rgba($cat-eye, 0.15);
+}
+
+.cat-pupil {
+    --look-x: 0px;
+    --look-y: 0px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 66%;
+    width: 24%;
+    background: $cat-fur;
+    border-radius: 50%;
+    transform: translate(calc(-50% + var(--look-x)), calc(-50% + var(--look-y)));
+    transition: transform 0.08s ease-out;
+
+    // Glare
+    &::after {
+        content: '';
+        position: absolute;
+        top: 16%;
+        right: 8%;
+        height: 20%;
+        width: 36%;
+        background: #fff;
+        border-radius: 50%;
+    }
+}
+
+.cat-eyelid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: $cat-fur;
+    border-radius: 0 0 50% 50% / 0 0 40% 40%;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.06s ease-in;
+}
+
+.cat.is-blinking .cat-eyelid {
+    transform: scaleY(1);
+}
+
+.cat-nose {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    height: 6%;
+    width: 10%;
+    background: $cat-fur-light;
+    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    transform: translateX(-50%);
+}
